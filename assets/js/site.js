@@ -1,18 +1,9 @@
-/* Page wiring: reveal on scroll, the explainer players, the failure-case tabs and the results chart. */
+/* Page wiring: the players of the drawn replays, the failure-case tabs and the results chart. */
 (function () {
   'use strict';
   const { Player, reduced } = window.CUA;
   const scenes = window.CUA_SCENES;
   const canObserve = 'IntersectionObserver' in window;
-
-  // ---------- reveal on scroll ----------
-  const reveals = document.querySelectorAll('.reveal');
-  if (canObserve) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(el => io.observe(el));
-  } else reveals.forEach(el => el.classList.add('in'));
 
   // ---------- players: autoplay while in view, unless the reader paused or prefers less motion ----------
   const players = new Map();

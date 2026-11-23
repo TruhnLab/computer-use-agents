@@ -6,14 +6,14 @@
   <title>Computer use for natural-language control of clinical software</title>
   <meta name="author" content="Dennis Eschweiler, Frederik Hauke, Nikol Ignatova, Marvin Gazibaric, Hanna Kreutzer, Patrick Wienholt, Sven Nebelung, Jakob Nikolas Kather, Daniel Truhn">
   <meta name="description" content="A harness that operates clinical software through its screen: a planner writes the steps, a decision model answers short questions, and code clicks, types and checks every entry on screen.">
-  <meta name="theme-color" content="#f1f3f7">
+  <meta name="theme-color" content="#fcfcfb">
   <meta property="og:title" content="Computer use for natural-language control of clinical software">
   <meta property="og:description" content="A planner writes the steps, a decision model answers short questions, and code clicks, types and checks every entry on screen.">
   <link rel="icon" href="assets/media/lab-logo.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=6">
-  <link rel="stylesheet" href="assets/css/harness.css?v=3">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=7">
+  <link rel="stylesheet" href="assets/css/harness.css?v=4">
 </head>
 <body>
   <header class="bar">
@@ -37,16 +37,18 @@
   <main id="main">
     <!-- ======================= header and teaser ======================= -->
     <section class="hero wide">
-      <span class="eyebrow">Clinical computer use</span>
-      <h1><span class="name">Computer use</span> for <span class="nowrap">natural-language</span> control of clinical software</h1>
+      <h1>Computer use for <span class="nowrap">natural-language</span> control of clinical software</h1>
       <p class="authors"><span>Dennis Eschweiler<sup>1</sup></span><span>Frederik Hauke<sup>1</sup></span><span>Nikol Ignatova<sup>1</sup></span><span>Marvin Gazibaric<sup>1</sup></span><span>Hanna Kreutzer<sup>1</sup></span><span>Patrick Wienholt<sup>1</sup></span><span>Sven Nebelung<sup>1</sup></span><span>Jakob Nikolas Kather<sup>2</sup></span><span>Daniel Truhn<sup>1</sup></span></p>
-      <p class="byline"><sup>1</sup>&nbsp;<a href="https://truhn.ai/">Lab for Artificial Intelligence in Medicine</a>, University Hospital RWTH Aachen <span class="sep">·</span> <sup>2</sup>&nbsp;Else Kröner Fresenius Center for Digital Health, TU Dresden</p>
+      <div class="affils">
+        <span><sup>1</sup><a href="https://truhn.ai/">Lab for Artificial Intelligence in Medicine</a>, Department of Diagnostic and Interventional Radiology, University Hospital RWTH Aachen, Aachen, Germany</span>
+        <span><sup>2</sup>Else Kröner Fresenius Center for Digital Health, TU Dresden, Dresden, Germany</span>
+      </div>
       <p class="links">
-        <a class="btn small" href="https://github.com/TruhnLab/computer-use-agents/tree/decision_model_harness">
+        <a class="btn primary" href="https://github.com/TruhnLab/computer-use-agents/tree/decision_model_harness">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
           Harness code
         </a>
-        <a class="btn small" href="https://github.com/TruhnLab/computer-use-agents">Study agents and tasks</a>
+        <a class="btn" href="https://github.com/TruhnLab/computer-use-agents">Study agents and tasks</a>
       </p>
 
       <!-- Teaser: requests the harness carried out in HospitalRun, as logged -->
@@ -55,10 +57,8 @@
         <div class="rp-grid" data-body></div>
         <figcaption>
           <div class="ctrl" data-ctrl></div>
-          <p class="note rp-note">Recorded with the harness in HospitalRun on synthetic test patients. The pictures are the
-            frames the harness captured, and the step list is what its console shows. Between two captures, the
-            pointer, the clicks and the typed text are drawn in by this page. In the patient list, the rows of other
-            test records are hidden.</p>
+          <p class="note rp-note">Recorded runs in HospitalRun with synthetic test patients. Pointer, clicks and typed text
+            between two captured frames are drawn in; other records in the patient list are hidden.</p>
         </figcaption>
       </figure>
     </section>
@@ -66,7 +66,7 @@
     <!-- ======================= overview: abstract and principle, on a band ======================= -->
     <div class="band">
       <section class="abstract wide">
-        <div class="narrow reveal">
+        <div class="narrow">
           <h2 class="small">Abstract</h2>
           <p>Hospital information systems rarely offer programmatic access, but every one of them has a screen.
             Computer-use agents operate software the way a person does: they read screenshots and use mouse and
@@ -82,66 +82,72 @@
       </section>
 
       <section id="principle" class="wide">
-        <div class="head center narrow reveal">
-          <h2>How it works</h2>
-          <p class="explain">Models decide what to do. Code does it, and reads from the screen whether it worked.</p>
+        <div class="head">
+          <h2 class="center">How it works</h2>
+          <p class="explain">One request runs through the loop of four stages shown in the figure. Language models are
+            asked only where a decision is needed. Reading the screen, clicking, typing and checking are done by
+            conventional code on the workstation.</p>
         </div>
         <div class="how">
-          <figure class="loop reveal">
+          <figure class="loop">
             <svg viewBox="0 0 400 474" role="img" aria-labelledby="loop-title loop-desc">
               <title id="loop-title">The loop of one request</title>
               <desc id="loop-desc">A request leads to four stages: read the screen (text recognition), choose the step (decider and planner), carry it out (code and detector) and check it (text recognition, code and decider). While the request is not complete, the loop returns to choosing the step; when it is complete, the answer is given.</desc>
               <defs>
-                <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#8a94a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+                <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#8c9099" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
               </defs>
-              <g font-size="12.5" font-weight="650" text-anchor="middle">
-                <rect x="184" y="4" width="100" height="26" rx="13" fill="#0e1626"/><text x="234" y="21.5" fill="#fff">Request</text>
-                <rect x="184" y="444" width="100" height="26" rx="13" fill="#0e1626"/><text x="234" y="461.5" fill="#fff">Answer</text>
+              <g font-size="12.5" font-weight="600" text-anchor="middle">
+                <rect x="184" y="4" width="100" height="26" rx="6" fill="#14161a"/><text x="234" y="21.5" fill="#fff">Request</text>
+                <rect x="184" y="444" width="100" height="26" rx="6" fill="#14161a"/><text x="234" y="461.5" fill="#fff">Answer</text>
               </g>
-              <g fill="none" stroke="#8a94a6" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)">
+              <g fill="none" stroke="#8c9099" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ah)">
                 <path d="M234 32v15"/><path d="M234 130v13"/><path d="M234 226v13"/><path d="M234 322v13"/><path d="M234 418v23"/>
-                <path d="M84 377H46a10 10 0 0 1-10-10V195a10 10 0 0 1 10-10h35" stroke-linejoin="round"/>
+                <path d="M84 377H46a8 8 0 0 1-8-8V193a8 8 0 0 1 8-8h35" stroke-linejoin="round"/>
               </g>
-              <text transform="translate(26 281) rotate(-90)" font-size="11.5" font-weight="600" text-anchor="middle" fill="#5d6779">not complete</text>
-              <text x="244" y="434" font-size="11.5" font-weight="600" fill="#5d6779">complete</text>
-              <g>
-                <rect x="84" y="50" width="300" height="78" rx="12" fill="#fff" stroke="#dfe4ec"/>
-                <rect x="84" y="146" width="300" height="78" rx="12" fill="#fff" stroke="#dfe4ec"/>
-                <rect x="84" y="242" width="300" height="78" rx="12" fill="#fff" stroke="#dfe4ec"/>
-                <rect x="84" y="338" width="300" height="78" rx="12" fill="#fff" stroke="#dfe4ec"/>
+              <text transform="translate(27 281) rotate(-90)" font-size="11.5" font-weight="550" text-anchor="middle" fill="#636872">not complete</text>
+              <text x="244" y="434" font-size="11.5" font-weight="550" fill="#636872">complete</text>
+              <g fill="#fff" stroke="#e2e3e6">
+                <rect x="84" y="50" width="300" height="78" rx="8"/>
+                <rect x="84" y="146" width="300" height="78" rx="8"/>
+                <rect x="84" y="242" width="300" height="78" rx="8"/>
+                <rect x="84" y="338" width="300" height="78" rx="8"/>
               </g>
-              <g font-size="12" font-weight="750" text-anchor="middle" fill="#2f6bff">
-                <circle cx="106" cy="72" r="11" fill="#e9efff"/><text x="106" y="76.2">1</text>
-                <circle cx="106" cy="168" r="11" fill="#e9efff"/><text x="106" y="172.2">2</text>
-                <circle cx="106" cy="264" r="11" fill="#e9efff"/><text x="106" y="268.2">3</text>
-                <circle cx="106" cy="360" r="11" fill="#e9efff"/><text x="106" y="364.2">4</text>
+              <g fill="none" stroke="#c6c8ce">
+                <circle cx="106" cy="72" r="11"/><circle cx="106" cy="168" r="11"/><circle cx="106" cy="264" r="11"/><circle cx="106" cy="360" r="11"/>
               </g>
-              <g font-size="15.5" font-weight="720" fill="#0e1626">
+              <g font-size="12" font-weight="600" text-anchor="middle" fill="#14161a">
+                <text x="106" y="76.2">1</text><text x="106" y="172.2">2</text><text x="106" y="268.2">3</text><text x="106" y="364.2">4</text>
+              </g>
+              <g font-size="15.5" font-weight="650" fill="#14161a">
                 <text x="126" y="77">Read the screen</text>
                 <text x="126" y="173">Choose the step</text>
                 <text x="126" y="269">Carry it out</text>
                 <text x="126" y="365">Check it</text>
               </g>
-              <g font-size="12" fill="#5d6779">
+              <g font-size="12" fill="#636872">
                 <text x="126" y="94">all text in the window, and what changed</text>
                 <text x="126" y="190">one click, or the steps for a form</text>
                 <text x="126" y="286">find the field from its label, click, type</text>
                 <text x="126" y="382">is the value next to its label?</text>
               </g>
-              <g font-size="11.5" font-weight="650" text-anchor="middle">
-                <rect x="126" y="100" width="120" height="20" rx="10" fill="#e3f5f2"/><text x="186" y="114" fill="#0b7568">Text recognition</text>
-                <rect x="126" y="196" width="64" height="20" rx="10" fill="#fff0e6"/><text x="158" y="210" fill="#b8460a">Decider</text>
-                <rect x="196" y="196" width="64" height="20" rx="10" fill="#efebff"/><text x="228" y="210" fill="#5b3fe0">Planner</text>
-                <rect x="126" y="292" width="46" height="20" rx="10" fill="#e3f5f2"/><text x="149" y="306" fill="#0b7568">Code</text>
-                <rect x="178" y="292" width="70" height="20" rx="10" fill="#e3f5f2"/><text x="213" y="306" fill="#0b7568">Detector</text>
-                <rect x="126" y="388" width="120" height="20" rx="10" fill="#e3f5f2"/><text x="186" y="402" fill="#0b7568">Text recognition</text>
-                <rect x="252" y="388" width="46" height="20" rx="10" fill="#e3f5f2"/><text x="275" y="402" fill="#0b7568">Code</text>
-                <rect x="304" y="388" width="64" height="20" rx="10" fill="#fff0e6"/><text x="336" y="402" fill="#b8460a">Decider</text>
+              <!-- who does it: a dot in the colour of the part, as in the list beside the figure -->
+              <g fill="#0f8f7e">
+                <circle cx="130" cy="110" r="4"/>
+                <circle cx="130" cy="302" r="4"/><circle cx="188" cy="302" r="4"/>
+                <circle cx="130" cy="398" r="4"/><circle cx="253" cy="398" r="4"/>
+              </g>
+              <g fill="#d9601a"><circle cx="130" cy="206" r="4"/><circle cx="311" cy="398" r="4"/></g>
+              <g fill="#6d56d8"><circle cx="204" cy="206" r="4"/></g>
+              <g font-size="12" font-weight="600" fill="#2b2f36">
+                <text x="139" y="114.2">Text recognition</text>
+                <text x="139" y="210.2">Decider</text><text x="213" y="210.2">Planner</text>
+                <text x="139" y="306.2">Code</text><text x="197" y="306.2">Detector</text>
+                <text x="139" y="402.2">Text recognition</text><text x="262" y="402.2">Code</text><text x="320" y="402.2">Decider</text>
               </g>
             </svg>
           </figure>
           <div class="parts">
-            <section class="place reveal" style="--d:.06s">
+            <section class="place">
               <h3>On the workstation <span>next to the clinical software, without a language model</span></h3>
               <dl>
                 <div><dt><span class="pill code">Text recognition</span></dt>
@@ -155,7 +161,7 @@
                     lands next to the wrong label is taken out again.</dd></div>
               </dl>
             </section>
-            <section class="place reveal" style="--d:.12s">
+            <section class="place">
               <h3>On a model server <span>self-hosted, reached over the network</span></h3>
               <dl>
                 <div><dt><span class="pill dec">Decider</span></dt>
@@ -169,16 +175,14 @@
             </section>
           </div>
         </div>
-        <p class="models reveal">The models are exchangeable. The planner can be any chat model that reads images behind a
-          chat-completions API, for example Qwen3.8, Gemma&nbsp;4 or Mistral Small&nbsp;4. The decider is a decision model
-          such as Clef or d3; without one, the planner&rsquo;s model decides as well. Text recognition is RapidOCR, the
-          detector a YOLO11m trained on screenshots.</p>
+        <p class="models">Models are exchangeable: the planner can be Qwen3.8, Gemma&nbsp;4 or Mistral Small&nbsp;4, the decider
+          Clef or d3. Text recognition is RapidOCR, the detector a YOLO11m.</p>
 
-        <div class="sub narrow reveal">
+        <div class="sub narrow">
           <h3>What the harness reads on a screen</h3>
           <p class="explain">The same form as in the recorded run above, with the data of the harness drawn on it.</p>
         </div>
-        <figure class="player annot reveal" data-annot="patient">
+        <figure class="player annot" data-annot="patient">
           <div class="tabs seg small" role="tablist" aria-label="What is shown on the frame" data-views></div>
           <div class="annot-grid" id="annot-panel" role="tabpanel">
             <div class="rp-frame">
@@ -204,25 +208,24 @@
 
     <!-- ======================= preliminary results ======================= -->
     <section id="study" class="wide">
-      <div class="head center narrow reveal">
-        <span class="eyebrow">Earlier study · manuscript under review</span>
-        <h2>Where off-the-shelf agents struggle</h2>
-        <p class="explain">The starting point of the harness: three off-the-shelf computer-use agents on eight routine
-          tasks in HospitalRun with synthetic patient data, ten runs per task and agent.</p>
+      <div class="head">
+        <h2 class="center">Preliminary study</h2>
+        <p class="explain">The harness follows from a study of three off-the-shelf computer-use agents: Claude Sonnet 4.5 in
+          the Claude desktop app with OmniParser (A), OpenAI computer-use-preview (B) and OpenAI GPT-5.4 with the
+          computer tool (C), the latter two with screenshots and local OCR. We tested them on eight routine tasks in
+          HospitalRun with synthetic patient data, with ten runs per task and agent. On the four basic tasks, such as
+          changing a single field, the agents succeeded in 117 of 120 runs (98%). On the four multi-step workflows,
+          such as requesting a medication, they succeeded in 83 of 120 runs (69%). Of the 40 unsuccessful runs, 29
+          were planning errors and 11 were visual perception errors. The numbers are from a manuscript that is
+          currently under review and may still change. The task prompts are in
+          <a href="https://github.com/TruhnLab/computer-use-agents/blob/main/tasks.json">tasks.json</a>.</p>
       </div>
-      <div class="results reveal">
-        <ul class="kpis">
-          <li class="kpi"><span class="kpi-l">Basic tasks</span><span class="kpi-v">98%</span><span class="kpi-n">success, such as changing a single field</span></li>
-          <li class="kpi"><span class="kpi-l">Multi-step workflows</span><span class="kpi-v">69%</span><span class="kpi-n">success, such as requesting a medication</span></li>
-          <li class="kpi"><span class="kpi-l">Main cause of failure</span><span class="kpi-v">Planning</span><span class="kpi-n">in 29 of the 40 unsuccessful runs, out of 240 in total; the other 11 were visual perception errors</span></li>
-        </ul>
-        <figure class="chart" id="success-chart">
-          <figcaption><b>Success rate per task</b><span>Three agents combined, 30 runs per task</span></figcaption>
-          <div class="bars" data-bars></div>
-          <div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-          <div class="tip" role="tooltip" hidden></div>
-          <p class="agents"><span><b>A</b>Claude Sonnet 4.5 in the Claude desktop app; screen parsed locally by OmniParser over MCP</span><span><b>B</b>OpenAI computer-use-preview; screenshots plus local OCR</span><span><b>C</b>OpenAI GPT-5.4 with the computer tool; same setup as B</span></p>
-          <details class="tbl">
+      <figure class="chart" id="success-chart">
+        <div class="bars" data-bars></div>
+        <div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        <div class="tip" role="tooltip" hidden></div>
+        <figcaption><b>Success rate per task</b>, three agents combined, 30 runs per task.</figcaption>
+        <details class="tbl">
             <summary>Per-agent values</summary>
             <table data-source>
               <thead><tr><th scope="col">Task</th><th scope="col">Agent A</th><th scope="col">Agent B</th><th scope="col">Agent C</th></tr></thead>
@@ -238,22 +241,19 @@
               </tbody>
             </table>
           </details>
-        </figure>
-      </div>
-      <p class="note center fineprint">From our manuscript, currently under review; numbers may still change. The task
-        prompts are in <a href="https://github.com/TruhnLab/computer-use-agents/blob/main/tasks.json">tasks.json</a>.</p>
+      </figure>
     </section>
 
     <!-- ======================= failures, replayed ======================= -->
     <section id="failures" class="wide">
-      <div class="head center narrow reveal">
-        <h2>Two failure patterns, replayed</h2>
-        <p class="explain">Two patterns recurred in the study's multi-step tasks: input that went into the wrong field
-          after a date picker closed, and a form field that appeared only after an earlier entry. Here is what happened
-          in the study, and how the harness handles the same moment.</p>
+      <div class="head">
+        <h2 class="center">Failure patterns</h2>
+        <p class="explain">Two patterns recurred in the multi-step tasks of the study: input that went into the wrong
+          field after a date picker closed, and a form field that appeared only after an earlier entry. The two
+          replays below show what happened in the study and how the harness handles the same situation.</p>
       </div>
 
-      <div class="cases reveal">
+      <div class="cases">
         <div class="seg" role="tablist" aria-label="Failure pattern">
           <button type="button" role="tab" aria-selected="true" aria-controls="case-focus" id="tab-focus" data-tab="case-focus">Input in the wrong field</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="case-dynamic" id="tab-dynamic" data-tab="case-dynamic" tabindex="-1">A field appears mid-form</button>
@@ -262,7 +262,7 @@
         <!-- Case A: focus stays in the date field -->
         <figure class="player case" id="case-focus" data-scene="focus" role="tabpanel" aria-labelledby="tab-focus">
           <div class="variant seg small" aria-label="Agent">
-            <button type="button" data-variant="single" aria-pressed="true">Single-loop agent <span>study</span></button>
+            <button type="button" data-variant="single" aria-pressed="true">Single-loop agent <span>(study)</span></button>
             <button type="button" data-variant="harness" aria-pressed="false">Decision-model harness</button>
           </div>
           <div class="request">
@@ -304,7 +304,7 @@
         <!-- Case B: Radiologist field appears after the imaging type -->
         <figure class="player case" id="case-dynamic" data-scene="dynamic" role="tabpanel" aria-labelledby="tab-dynamic" hidden>
           <div class="variant seg small" aria-label="Agent">
-            <button type="button" data-variant="single" aria-pressed="true">Single-loop agent <span>study</span></button>
+            <button type="button" data-variant="single" aria-pressed="true">Single-loop agent <span>(study)</span></button>
             <button type="button" data-variant="harness" aria-pressed="false">Decision-model harness</button>
           </div>
           <div class="request">
@@ -340,11 +340,9 @@
           <figcaption class="ctrl" data-ctrl></figcaption>
         </figure>
 
-        <p class="note center fineprint">Single-loop agent: the pattern as observed in the study. Decision-model harness:
-          how its mechanisms respond to the same situation, step by step. These are drawn illustrations of the
-          mechanism, not evaluated results. Both can be seen on real frames in the recorded runs
-          <a href="#replay">at the top of the page</a>: the first in &ldquo;New patient&rdquo; at step&nbsp;5, the second in
-          &ldquo;Imaging request&rdquo; after step&nbsp;5. The panel beside the harness is its console in Debug view.</p>
+        <p class="note center fineprint">Drawn illustrations, not evaluated results. Both situations also occur in the
+          recorded runs <a href="#replay">at the top of the page</a> (&ldquo;New patient&rdquo;, step&nbsp;5, and
+          &ldquo;Imaging request&rdquo;, after step&nbsp;5).</p>
       </div>
     </section>
   </main>
@@ -368,7 +366,7 @@
 
   <script src="assets/js/stage.js?v=5" defer></script>
   <script src="assets/js/scenes.js?v=5" defer></script>
-  <script src="assets/js/site.js?v=3" defer></script>
+  <script src="assets/js/site.js?v=4" defer></script>
   <script src="assets/js/runs.js?v=3" defer></script>
   <script src="assets/js/replay.js?v=3" defer></script>
 </body>
